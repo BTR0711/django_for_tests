@@ -5,7 +5,6 @@ pipeline {
         disableConcurrentBuilds()
     }
 
-
     stages {
         stage('Install dependencies') {
             steps {
@@ -38,24 +37,12 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'student6-password',
-                        usernameVariable: 'SSH_USER',
-                        passwordVariable: 'SSH_PASSWORD'
-                    )
-                ]) {
-                    sh '''
-                        export SSHPASS="$SSH_PASSWORD"
+                echo 'Starting deployment...'
 
-                        sshpass -e ssh \
-                            -o StrictHostKeyChecking=yes \
-                            "$SSH_USER@148.253.209.181" \
-                            "cd /opt/students/student6/app && ./deploy.sh"
-                    '''
-                }
+                sh '''
+                    sudo -n /usr/local/sbin/deploy-student6 "$GIT_COMMIT"
+                '''
             }
         }
-
     }
 }
