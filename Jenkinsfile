@@ -39,8 +39,7 @@ pipeline {
             steps {
                 echo 'Starting deployment...'
                 sh '''
-                    .venv/bin/python manage.py migrate --noinput
-                    echo "Deployment completed for commit $GIT_COMMIT"
+                    sudo -n /usr/local/sbin/deploy-student6 "$GIT_COMMIT"
                 '''
             }
         }
